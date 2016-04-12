@@ -64,7 +64,54 @@ These include the lineshape correction factors, the VDC separation parameters.
 At present the thetaFP to thetaSCAT parameters are hardcoded in FocalPlane.c, which is to change soon...
 
 
+## How to get rid of the adc and qdc directories in the ODB:/Analyzer/Parameters/
+In /Analyzer/Parameters/ there are directories for the ADC and QDC for gain parameters.
+These are needed because of this section in the code for the ADC (it looks the same in the QDC)
 
+-- For ODB: from /Analyzer/Parameters/----------------------------
+
+**ADC_PARAM adc_param;**
+
+-- Module declaration --------------------------------------------
+
+INT adc_event(EVENT_HEADER *, void *);
+
+INT adc_init(void);
+
+INT adc_bor(INT run_number);
+
+INT adc_eor(INT run_number);
+
+**ADC_PARAM_STR(adc_param_str);**
+
+ANA_MODULE adc_module = {
+
+   "ADC",                       /* module name           */
+
+   "Retief Neveling",           /* author                */
+
+   adc_event,                   /* event routine         */
+
+   adc_bor,                     /* BOR routine           */
+
+   adc_eor,                     /* EOR routine           */
+
+   adc_init,                    /* init routine          */
+
+   NULL,                        /* exit routine          */
+
+**   &adc_param,                  /* parameter structure   */ **
+
+**   sizeof(adc_param),           /* structure size        */ **
+
+**   adc_param_str,               /* initial parameters    */ **
+
+};
+
+As we dont need the adc parameters in the analysis, we can just comment out the above
+lines that are boldface (something wrong with this editor: the last three lines should also be boldface)
+
+Also do the same for the QDC.
 
 
 
