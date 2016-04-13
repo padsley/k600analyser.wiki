@@ -3,18 +3,20 @@
 Nobody likes the odb.
 
 But it played a role in being the edit-able repository for parameters that are used in the analysis. 
-These parameters are not hardcoded as they potentially can change from experiment to experiment, and you
-dont want everybody messing around inside the code.
-
-Also, the ODB is part of MIDAS, which we are stuck with (granted it could be worse: it could be UK midas!)
+These parameters are not hardcoded as they change from experiment to experiment, and you dont want 
+everybody messing around inside the code.
 
 However, since Phil's work on adding analysis software for ancillary detectors, he added the config file to,
 amongst other things, keep track of the channel and module numbers of the ADCs and TDCs connected to DSSSD's etc.
-We started to migrate a lot of the other experimental parameters that used to be in the ODB to this config file.
+We started to migrate a lot of the other experimental parameters that used to be in the ODB to this config file,
+as it is a lot more user-friendly.
 
 This migration is not complete, so apologies for the problems you are still to experience.
 
-The idea is to have nothing in the ODB that is experiment dependent. That way we can always use just
+Also note, the ODB is part of MIDAS, which we are stuck with, and there are a lot of other things happening 
+inside the ODB. So it is not so easy to just simply get rid of it.
+
+The idea is to have nothing in the ODB that is experiment/analysis dependent. That way we can always use just
 one ODB file and no longer suffer from the pesky commands such as this one whenever you forget to add or
 delete a parameter from the odb:
 [Analyzer,ERROR] [odb.c:9054:db_open_record,ERROR] struct size mismatch for "/Analyzer/Parameters/main" (expected size: 56, size in ODB: 192)
@@ -108,8 +110,9 @@ ANA_MODULE adc_module = {
 
 };
 
-As we dont need the adc parameters in the analysis, we can just comment out the above
-lines that are boldface (something wrong with this editor: the last three lines should also be boldface)
+As we dont need the adc parameters in the analysis (it took the form in the odb of an array of 16 channels 
+called "software gain"), we can just comment out the above lines that are boldface 
+(something wrong with this editor: the last three lines should also be boldface)
 
 Also do the same for the QDC.
 
